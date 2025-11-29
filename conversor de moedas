@@ -1,0 +1,30 @@
+def conversor_moeda(valor, moeda_origem, moeda_destino):
+    # Taxas de câmbio fictícias para exemplo
+    taxas = {
+        "USD": 1.00,   # Dólar
+        "EUR": 0.93,   # Euro
+        "BRL": 5.68,   # Real
+        "JPY": 154.52  # Iene
+    }
+    
+    moeda_origem = moeda_origem.upper()
+    moeda_destino = moeda_destino.upper()
+
+    if moeda_origem not in taxas or moeda_destino not in taxas:
+        return "❌ Moeda inválida!"
+
+    # Converter para USD e depois para a moeda destino
+    valor_em_usd = valor / taxas[moeda_origem]
+    valor_convertido = valor_em_usd * taxas[moeda_destino]
+
+    return round(valor_convertido, 2)
+
+
+# Programa principal
+print("==== Conversor de Moedas ====")
+valor = float(input("Digite o valor: "))
+moeda_origem = input("De qual moeda (ex: BRL, USD, EUR, JPY): ")
+moeda_destino = input("Para qual moeda: ")
+
+resultado = conversor_moeda(valor, moeda_origem, moeda_destino)
+print(f"💰 Resultado: {valor} {moeda_origem.upper()} = {resultado} {moeda_destino.upper()}")
